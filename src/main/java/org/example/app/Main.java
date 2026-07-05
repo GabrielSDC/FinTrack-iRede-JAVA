@@ -1,12 +1,18 @@
 package org.example.app;
 
+import org.example.controller.FinTracker;
+import org.example.model.Transacao;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        boolean running = true;
         int input;
+        boolean running = true;
         Scanner scan = new Scanner(System.in);
+        FinTracker controller = new FinTracker();
 
         while (running) {
             System.out.print("""
@@ -19,19 +25,40 @@ public class Main {
                     """);
 
             input = scan.nextInt();
+            scan.nextLine();
 
             switch (input) {
                 case 1:
-                    // TODO: create
+                    System.out.print("Descrição: ");
+                    String descricao = scan.nextLine();
+
+                    System.out.print("Valor: ");
+                    double valor = scan.nextDouble();
+
+                    System.out.print("É receita? (true ou false): ");
+                    boolean receita = scan.nextBoolean();
+
+                    scan.nextLine();
+
+                    System.out.print("Data: ");
+                    LocalDate data = LocalDate.parse(scan.nextLine(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+
+                    controller.addTransacion(new Transacao(descricao, valor, receita, data));
+
                     break;
                 case 2:
-                    // TODO: list
+                    controller.listTransactions();
                     break;
                 case 3:
-                    // TODO: saldo
+                    controller.showBalance();
                     break;
                 case 4:
-                    // TODO: remove
+                    System.out.println("Indice da transação a ser removida: ");
+
+                    int index = scan.nextInt();
+
+                    controller.removeTransaction(index);
+
                     break;
                 case 5:
                     running = false;
