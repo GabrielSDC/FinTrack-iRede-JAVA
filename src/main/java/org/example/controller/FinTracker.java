@@ -7,7 +7,7 @@ import java.util.ArrayList;
 public class FinTracker {
     ArrayList<Transacao> transactions = new ArrayList<>();
 
-    public void addTransacion(Transacao transacao) {
+    public void addTransaction(Transacao transacao) {
         transactions.add(transacao);
         System.out.println("Transação adicionada com sucesso!");
     }
@@ -18,13 +18,13 @@ public class FinTracker {
             return;
         }
 
-        System.out.println("Data      | Valor       | Descrição");
+        System.out.println("Data       | Valor         | Descrição");
 
         for (Transacao transacao : transactions) {
-            System.out.println(
-                    transacao.getData() + " | " +
-                    (transacao.isEhReceita() ? "+" : "-") +
-                    transacao.getValor() + " | " +
+            System.out.printf("%s | %cR$%-10.2f | %s\n",
+                    transacao.getData(),
+                    transacao.isEhReceita() ? '+' : '-',
+                    transacao.getValor(),
                     transacao.getDescricao()
             );
         }
@@ -37,15 +37,22 @@ public class FinTracker {
             balance += transacao.getValor() * (!transacao.isEhReceita() ? -1 : 1);
         }
 
-        System.out.println("Saldo total: R$" + balance);
+        System.out.printf("Saldo total: %cR$%.2f", balance < 0 ? '-' : ' ', Math.abs(balance));
     }
 
     public void removeTransaction(int index) {
+        if (transactions.isEmpty()) {
+            System.out.println("Não há transações a serem removidas!");
+            return;
+        }
+
         if (index <= 0 || index > transactions.size()) {
             System.out.println("Indíce invalido!");
             return;
         }
 
         transactions.remove(index - 1);
+
+        System.out.println("Transação removida!");
     }
 }
