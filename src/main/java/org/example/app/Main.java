@@ -7,25 +7,25 @@ import org.example.utils.InputReader;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) throws EntradaInvalidaException {
+    public static void main(String[] args) {
         boolean running = true;
         Scanner scan = new Scanner(System.in);
-        FinTracker controller = new FinTracker();
+        FinTracker finTrackerController = new FinTracker();
 
         while (running) {
             try {
                 switch (InputReader.scanMainMenu(scan)) {
                     case 1:
-                        controller.addTransaction(InputReader.scanTransaction(scan));
+                        finTrackerController.addTransaction(InputReader.scanTransaction(scan));
                         break;
                     case 2:
-                        controller.listTransactions();
+                        finTrackerController.listTransactions();
                         break;
                     case 3:
-                        controller.showBalance();
+                        finTrackerController.showBalance();
                         break;
                     case 4:
-                        controller.removeTransaction(InputReader.scanRemove(scan));
+                        finTrackerController.removeTransaction(InputReader.scanRemove(scan));
                         break;
                     case 5:
                         running = false;
@@ -33,14 +33,10 @@ public class Main {
                     default:
                         System.out.println("Entrada Inválida! Escolha uma opção de 1 a 5");
                 }
-
-                System.out.println("");
             } catch (EntradaInvalidaException e) {
                 System.out.println(e.getMessage() + "\n");
                 scan.nextLine();
             }
         }
-
-        scan.close();
     }
 }
