@@ -18,15 +18,11 @@ public class FinTracker {
             return;
         }
 
-        System.out.println("Data       | Valor         | Descrição");
+        System.out.println("Valor          | Descrição");
+        System.out.println("---------------+-----------------------");
 
         for (Transacao transacao : transactions) {
-            System.out.printf("%s | %cR$%-10.2f | %s\n",
-                    transacao.getData(),
-                    transacao.isEhReceita() ? '+' : '-',
-                    transacao.getValor(),
-                    transacao.getDescricao()
-            );
+            System.out.println(transacao);
         }
     }
 
@@ -37,7 +33,7 @@ public class FinTracker {
             balance += transacao.getValor() * (!transacao.isEhReceita() ? -1 : 1);
         }
 
-        System.out.printf("Saldo total: %cR$%.2f", balance < 0 ? '-' : ' ', Math.abs(balance));
+        System.out.printf("Saldo atual: %cR$ %.2f\n", balance < 0 ? '-' : ' ', Math.abs(balance));
     }
 
     public void removeTransaction(int index) {

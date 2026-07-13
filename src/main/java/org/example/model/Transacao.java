@@ -3,18 +3,18 @@ package org.example.model;
 import java.time.LocalDate;
 
 public class Transacao {
-    private String descricao;
-    private double valor;
-    private boolean ehReceita;
-    private LocalDate data;
+    protected String descricao;
+    protected double valor;
+    protected boolean ehReceita;
+    protected LocalDate data;
 
     public Transacao() {}
 
-    public Transacao(String descricao, double valor, boolean ehReceita, LocalDate data) {
+    public Transacao(String descricao, double valor, boolean ehReceita) {
         this.descricao = descricao;
         this.valor = valor;
         this.ehReceita = ehReceita;
-        this.data = data;
+        this.data = LocalDate.now();
     }
 
     public String getDescricao() {
@@ -47,5 +47,10 @@ public class Transacao {
 
     public void setData(LocalDate data) {
         this.data = data;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%cR$ %-10.2f | %s", ehReceita ? '+' : '-', valor, descricao);
     }
 }

@@ -2,9 +2,9 @@ package org.example.utils;
 
 import org.example.exception.EntradaInvalidaException;
 import org.example.model.Transacao;
+import org.example.model.TransacaoMensal;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -28,7 +28,6 @@ public class InputReader {
             return index;
         }
         catch (InputMismatchException e) {
-            scan.nextLine();
             throw new EntradaInvalidaException("Entrada Inválida! Escolha uma opção de 1 a 5");
         }
     }
@@ -44,7 +43,6 @@ public class InputReader {
             valor = scan.nextDouble();
         }
         catch (InputMismatchException e) {
-            scan.nextLine();
             throw new EntradaInvalidaException("Valor inválido!");
         }
 
@@ -54,7 +52,6 @@ public class InputReader {
         String opcao = scan.next();
 
         if (!opcao.equals("r") && !opcao.equals("d")) {
-            scan.nextLine();
             throw new EntradaInvalidaException("Entrada Inválida! Digite apenas r p/ receita ou d p/ despesa");
         }
 
@@ -62,31 +59,26 @@ public class InputReader {
 
         scan.nextLine();
 
-        LocalDate data;
+        System.out.print("Transação recorrente? (s ou n): ");
+        opcao = scan.next();
 
-        try {
-            System.out.print("Data (dd/mm/aaaa): ");
-            data = LocalDate.parse(
-                    scan.nextLine(),
-                    DateTimeFormatter.ofPattern("dd/MM/yyyy")
-            );
-        }
-        catch (Exception e) {
-            throw new EntradaInvalidaException("Data Inválida! Ela deve ter o formato dd/mm/aaaa");
+        if (!opcao.equals("s") && !opcao.equals("n")) {
+            throw new EntradaInvalidaException("Entrada Inválida! Digite apenas s p/ sim ou n p/ não");
         }
 
-        return new Transacao(descricao, valor, receita, data);
+        if (opcao.equals("s")) {
+            return new TransacaoMensal(descricao, valor, receita, LocalDate.now().getMonthValue());
+        }
+
+        return new Transacao(descricao, valor, receita);
     }
 
     public static int scanRemove(Scanner scan) throws EntradaInvalidaException {
-        int index;
-
         try {
             System.out.println("Indice da transação a ser removida: ");
             return scan.nextInt();
         }
         catch (InputMismatchException e) {
-            scan.nextLine();
             throw new EntradaInvalidaException();
         }
     }

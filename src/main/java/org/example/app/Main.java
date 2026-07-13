@@ -37,6 +37,7 @@ public class Main {
                 System.out.println("");
             } catch (EntradaInvalidaException e) {
                 System.out.println(e.getMessage() + "\n");
+                scan.nextLine();
             }
         }
 
