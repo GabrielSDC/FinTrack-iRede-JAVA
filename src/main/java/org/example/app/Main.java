@@ -1,13 +1,33 @@
 package org.example.app;
 
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 import org.example.controller.FinTracker;
 import org.example.exception.EntradaInvalidaException;
 import org.example.utils.InputReader;
 
+import java.net.URL;
 import java.util.Scanner;
 
-public class Main {
+public class Main extends Application {
     public static void main(String[] args) {
+        launch();
+    }
+
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        URL url = Main.class.getResource("transaction-table-view.fxml");
+        FXMLLoader loader = new FXMLLoader(url);
+        Scene scene = new Scene(loader.load(), 500, 500);
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    private void originalLoop() {
         boolean running = true;
         Scanner scan = new Scanner(System.in);
         FinTracker finTrackerController = new FinTracker();

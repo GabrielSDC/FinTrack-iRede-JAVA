@@ -1,44 +1,44 @@
 package org.example.model;
 
+import javafx.beans.property.*;
+
 import java.time.LocalDate;
 
 public class Transacao {
-    protected String descricao;
-    protected double valor;
-    protected boolean ehReceita;
+    protected SimpleStringProperty descricao;
+    protected SimpleDoubleProperty valor;
+    protected SimpleBooleanProperty ehReceita;
     protected LocalDate data;
 
     public Transacao() {}
 
     public Transacao(String descricao, double valor, boolean ehReceita) {
-        this.descricao = descricao;
-        this.valor = valor;
-        this.ehReceita = ehReceita;
+        this.descricao = new SimpleStringProperty(descricao);
+        this.valor = new SimpleDoubleProperty(valor);
+        this.ehReceita = new SimpleBooleanProperty(ehReceita);
         this.data = LocalDate.now();
     }
 
-    public String getDescricao() {
-        return descricao;
-    }
+    public SimpleStringProperty getDescricao() { return descricao; }
 
     public void setDescricao(String descricao) {
-        this.descricao = descricao;
+        this.descricao = new SimpleStringProperty(descricao);
     }
 
-    public double getValor() {
+    public SimpleDoubleProperty getValor() {
         return valor;
     }
 
     public void setValor(double valor) {
-        this.valor = valor;
+        this.valor = new SimpleDoubleProperty(valor);
     }
 
-    public boolean isEhReceita() {
+    public SimpleBooleanProperty isEhReceita() {
         return ehReceita;
     }
 
     public void setEhReceita(boolean ehReceita) {
-        this.ehReceita = ehReceita;
+        this.ehReceita = new SimpleBooleanProperty(ehReceita);
     }
 
     public LocalDate getData() {
@@ -51,6 +51,6 @@ public class Transacao {
 
     @Override
     public String toString() {
-        return String.format("%cR$ %-10.2f | %s", ehReceita ? '+' : '-', valor, descricao);
+        return String.format("%cR$ %-10.2f | %s", ehReceita.get() ? '+' : '-', valor.get(), descricao.get());
     }
 }

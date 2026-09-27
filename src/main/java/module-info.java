@@ -12,5 +12,6 @@ module org.example.app {
     requires com.almasb.fxgl.all;
 
     opens org.example.app to javafx.fxml;
+    opens org.example.controller to javafx.fxml;
     exports org.example.app;
 }

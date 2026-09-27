@@ -1,7 +1,12 @@
 package org.example.model;
 
+import javafx.beans.property.SimpleIntegerProperty;
+
 public class TransacaoMensal extends Transacao {
-    protected int mes;
+    protected SimpleIntegerProperty mes;
+
+    private final String[] months = {"Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+            "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"};
 
     public TransacaoMensal() {
         super();
@@ -9,13 +14,11 @@ public class TransacaoMensal extends Transacao {
 
     public TransacaoMensal(String descricao, double valor, boolean ehReceita, int mes) {
         super(descricao, valor, ehReceita);
-        this.mes = mes;
+        this.mes = new SimpleIntegerProperty(mes);
     }
 
     @Override
     public String toString() {
-        String[] months = {"Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
-                "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"};
-        return String.format("%s - %s", super.toString(), months[mes - 1]);
+        return String.format("%s - %s", super.toString(), months[mes.get() - 1]);
     }
 }
