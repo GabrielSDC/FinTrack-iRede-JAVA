@@ -20,7 +20,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        URL url = Main.class.getResource("transaction-table-view.fxml");
+        URL url = Main.class.getResource("shell-view.fxml");
         FXMLLoader loader = new FXMLLoader(url);
         Scene scene = new Scene(loader.load(), 500, 500);
         primaryStage.setScene(scene);

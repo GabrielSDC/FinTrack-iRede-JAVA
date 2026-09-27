@@ -1,22 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TableColumn?>
-
-<?import javafx.scene.layout.BorderPane?>
-<BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.example.controller.TransactionTableController"
-            prefHeight="500.0" prefWidth="500.0">
+<BorderPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.TransactionTableController">
 
     <center>
         <TableView fx:id="tableTransactions">
             <columns>
-                <TableColumn fx:id="date" text="Data" prefWidth="100"/>
-                <TableColumn fx:id="value" text="Valor" prefWidth="100"/>
-                <TableColumn fx:id="description" text="Descrição" prefWidth="300"/>
+                <TableColumn fx:id="date" prefWidth="100" text="Data" />
+                <TableColumn fx:id="value" prefWidth="100" text="Valor" />
+                <TableColumn fx:id="description" prefWidth="400.0" text="Descrição" />
             </columns>
         </TableView>
     </center>
