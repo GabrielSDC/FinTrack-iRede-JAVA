@@ -37,9 +37,11 @@ public class ShellController {
 
     @FXML
     public void telaAdicionar(ActionEvent actionEvent) {
+        setContent("new-transaction-view");
     }
 
     @FXML
     public void telaSaldo(ActionEvent actionEvent) {
+        setContent("saldo-view");
     }
 }

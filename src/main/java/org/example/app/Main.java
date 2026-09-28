@@ -22,7 +22,7 @@ public class Main extends Application {
     public void start(Stage primaryStage) throws Exception {
         URL url = Main.class.getResource("shell-view.fxml");
         FXMLLoader loader = new FXMLLoader(url);
-        Scene scene = new Scene(loader.load(), 500, 500);
+        Scene scene = new Scene(loader.load(), 600, 400);
         primaryStage.setScene(scene);
         primaryStage.show();
     }

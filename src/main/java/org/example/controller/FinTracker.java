@@ -32,7 +32,7 @@ public class FinTracker {
         double balance = 0;
 
         for (Transacao transacao : transactions) {
-            balance += transacao.getValor().get() * (!transacao.isEhReceita().get() ? -1 : 1);
+            balance += transacao.getValor() * (!transacao.getTipo().equals("despesa") ? -1 : 1);
         }
 
         System.out.printf("Saldo atual: %cR$ %.2f\n\n", balance < 0 ? '-' : ' ', Math.abs(balance));

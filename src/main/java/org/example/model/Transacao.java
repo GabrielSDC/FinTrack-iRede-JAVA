@@ -5,56 +5,67 @@ import javafx.beans.property.*;
 import java.time.LocalDate;
 
 public class Transacao {
-    protected SimpleStringProperty descricao;
-    protected SimpleDoubleProperty valor;
-    protected SimpleBooleanProperty ehReceita;
-    protected LocalDate data;
+    protected StringProperty descricao = new SimpleStringProperty();
+    protected DoubleProperty valor = new SimpleDoubleProperty();
+    protected StringProperty tipo = new SimpleStringProperty();
+    protected ObjectProperty<LocalDate> data = new SimpleObjectProperty<>();
 
     public Transacao() {}
 
-    public Transacao(String descricao, double valor, boolean ehReceita) {
-        this.descricao = new SimpleStringProperty(descricao);
-        this.valor = new SimpleDoubleProperty(valor);
-        this.ehReceita = new SimpleBooleanProperty(ehReceita);
-        this.data = LocalDate.now();
+    public Transacao(String descricao, double valor, String tipo) {
+        this.descricao.set(descricao);
+        this.valor.set(valor);
+        this.tipo.set(tipo);
+        this.data.set(LocalDate.now());
     }
 
-    public SimpleStringProperty getDescricao() { return descricao; }
+    public Transacao(String descricao, double valor, String tipo, LocalDate data) {
+        this.descricao.set(descricao);
+        this.valor.set(valor);
+        this.tipo.set(tipo);
+        this.data.set(data);;
+    }
+
+    public StringProperty descricaoProperty() { return descricao; }
+
+    public String getDescricao() { return descricao.get(); }
 
     public void setDescricao(String descricao) {
-        this.descricao = new SimpleStringProperty(descricao);
+        this.descricao.set(descricao);
     }
 
-    public SimpleDoubleProperty getValor() {
-        return valor;
+    public DoubleProperty valorProperty() { return valor; }
+
+    public double getValor() {
+        return valor.get();
     }
 
     public void setValor(double valor) {
-        this.valor = new SimpleDoubleProperty(valor);
+        this.valor.set(valor);
     }
 
-    public SimpleBooleanProperty isEhReceita() {
-        return ehReceita;
+    public StringProperty tipoProperty() { return tipo; }
+
+    public String getTipo() {
+        return tipo.get();
     }
 
-    public void setEhReceita(boolean ehReceita) {
-        this.ehReceita = new SimpleBooleanProperty(ehReceita);
+    public void setTipo(String tipo) {
+        this.tipo.set(tipo);
     }
+
+    public ObjectProperty<LocalDate> dataProperty() { return data; }
 
     public LocalDate getData() {
-        return data;
+        return data.get();
     }
 
     public void setData(LocalDate data) {
-        this.data = data;
+        this.data.set(data);
     }
 
     @Override
     public String toString() {
-        return String.format("%cR$ %-10.2f | %s", ehReceita.get() ? '+' : '-', valor.get(), descricao.get());
-    }
-
-    public String getTipo() {
-        return "normal";
+        return String.format("%cR$ %-10.2f | %s", tipo.get().equals("receita") ? '+' : '-', valor.get(), descricao.get());
     }
 }

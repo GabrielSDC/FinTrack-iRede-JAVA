@@ -28,10 +28,10 @@ public class TransacaoDAO {
                 Transacao t;
 
                 if (tipo.equals("normal")) {
-                    t = new Transacao(descricao, valor, valor >= 0);
+                    t = new Transacao(descricao, valor, tipo, data);
                 }
                 else {
-                    t = new TransacaoMensal(descricao, valor, valor >= 0, data.getMonthValue());
+                    t = new TransacaoMensal(descricao, valor, tipo, data, data.getMonthValue());
                 }
 
                 lista.add(t);
@@ -50,8 +50,8 @@ public class TransacaoDAO {
                     "INSERT INTO transacoes(descricao, valor, tipo, data) VALUES (?, ?, ?, ?, ?)"
             );
 
-            stmt.setString(1, transacao.getDescricao().get());
-            stmt.setDouble(2, transacao.getValor().get());
+            stmt.setString(1, transacao.getDescricao());
+            stmt.setDouble(2, transacao.getValor());
             stmt.setString(3, transacao.getTipo());
             stmt.setDate(4, Date.valueOf(transacao.getData()));
 

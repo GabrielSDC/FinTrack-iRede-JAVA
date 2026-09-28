@@ -67,10 +67,10 @@ public class InputReader {
         }
 
         if (opcao.equals("s")) {
-            return new TransacaoMensal(descricao, valor, receita, LocalDate.now().getMonthValue());
+            return new TransacaoMensal(descricao, valor, opcao, LocalDate.now().getMonthValue());
         }
 
-        return new Transacao(descricao, valor, receita);
+        return new Transacao(descricao, valor, opcao);
     }
 
     public static int scanRemove(Scanner scan) throws EntradaInvalidaException {
