@@ -53,4 +53,8 @@ public class Transacao {
     public String toString() {
         return String.format("%cR$ %-10.2f | %s", ehReceita.get() ? '+' : '-', valor.get(), descricao.get());
     }
+
+    public String getTipo() {
+        return "normal";
+    }
 }

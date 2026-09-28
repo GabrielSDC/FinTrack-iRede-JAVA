@@ -10,6 +10,7 @@ module org.example.app {
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
+    requires java.sql;
 
     opens org.example.app to javafx.fxml;
     opens org.example.controller to javafx.fxml;
