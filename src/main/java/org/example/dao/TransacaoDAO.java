@@ -47,7 +47,7 @@ public class TransacaoDAO {
     public static void adicionarTransacao(Transacao transacao) {
         try (Connection connect = Conexao.connect()) {
             PreparedStatement stmt = connect.prepareStatement(
-                    "INSERT INTO transacoes(descricao, valor, tipo, data) VALUES (?, ?, ?, ?, ?)"
+                    "INSERT INTO transacoes(descricao, valor, tipo, data) VALUES (?, ?, ?, ?)"
             );
 
             stmt.setString(1, transacao.getDescricao());

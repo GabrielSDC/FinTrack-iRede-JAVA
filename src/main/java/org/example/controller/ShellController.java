@@ -22,7 +22,6 @@ public class ShellController {
         try {
             URL url = Main.class.getResource(page + ".fxml");
             Parent tela = FXMLLoader.load(url);
-            System.out.println(tela);
             content.getChildren().setAll(tela);
         }
         catch(Exception e) {

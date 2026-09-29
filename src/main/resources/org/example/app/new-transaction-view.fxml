@@ -1,14 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.example.controller.NewTransactionController"
-            prefHeight="400.0" prefWidth="600.0">
-    <Label>nova</Label>
-</AnchorPane>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.NewTransactionController">
+   <top>
+      <Label prefHeight="57.0" prefWidth="609.0" style="-fx-padding: 20;" text="Nova Transação" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Label>
+   </top>
+   <center>
+      <VBox minHeight="-Infinity" prefHeight="167.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER_LEFT" prefHeight="74.0" prefWidth="600.0" spacing="10.0">
+               <children>
+                  <Label prefHeight="30.0" prefWidth="181.0" text="Descrição da transação">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="campoDescricao" prefHeight="27.0" prefWidth="403.0" promptText="compra de ...">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </TextField>
+               </children>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="20.0" left="40.0" right="40.0" top="20.0" />
+               </padding>
+            </VBox>
+            <HBox alignment="CENTER" fillHeight="false" minHeight="-Infinity" prefHeight="81.0" prefWidth="600.0" style="-fx-padding: 40; -fx-spacing: 20;">
+               <children>
+                  <VBox prefHeight="99.0" prefWidth="184.0" spacing="5.0">
+                     <children>
+                        <Label prefHeight="27.0" prefWidth="42.0" text="Valor">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="campoValor" prefHeight="27.0" prefWidth="136.0" promptText="00.00">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </TextField>
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER_LEFT" prefHeight="53.0" prefWidth="147.0" spacing="5.0">
+                     <children>
+                        <Label text="Tipo">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Label>
+                        <ChoiceBox fx:id="selectTipo" prefWidth="150.0" />
+                     </children>
+                  </VBox>
+                  <CheckBox fx:id="checkRecorrente" mnemonicParsing="false" text="Transação recorrente">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </CheckBox>
+               </children>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="20.0" left="40.0" right="40.0" top="20.0" />
+               </padding>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+   <bottom>
+      <Button fx:id="buttonAdicionar" mnemonicParsing="false" onAction="#adicionarTransacao" text="Adicionar" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="15.0" />
+         </font>
+         <BorderPane.margin>
+            <Insets bottom="80.0" />
+         </BorderPane.margin>
+      </Button>
+   </bottom>
+</BorderPane>
