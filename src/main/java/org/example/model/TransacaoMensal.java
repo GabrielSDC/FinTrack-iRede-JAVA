@@ -20,8 +20,8 @@ public class TransacaoMensal extends Transacao {
         this.mes = mes;
     }
 
-    public TransacaoMensal(String descricao, double valor, String tipo, LocalDate data, int mes) {
-        super(descricao, valor, tipo, data);
+    public TransacaoMensal(String descricao, double valor, String tipo, LocalDate data, int mes, int id) {
+        super(descricao, valor, tipo, data, id);
         this.mes = mes;
     }
 

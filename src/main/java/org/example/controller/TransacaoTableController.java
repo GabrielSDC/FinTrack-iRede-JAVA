@@ -1,7 +1,5 @@
 package org.example.controller;
 
-import javafx.beans.property.SimpleDoubleProperty;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -10,10 +8,12 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.example.dao.TransacaoDAO;
 import org.example.model.Transacao;
+import org.example.utils.Navigation;
+import org.example.utils.NavigationSingleton;
 
 import java.time.LocalDate;
 
-public class TransactionTableController {
+public class TransacaoTableController {
     @FXML
     public TableView<Transacao> tableTransactions = new TableView<>();
 
@@ -28,7 +28,9 @@ public class TransactionTableController {
 
     private final ObservableList<Transacao> listaTransacoes = FXCollections.observableArrayList();
 
-    private Transacao transacaoSelect = null;
+    private Transacao transacaoSelecionada = null;
+
+    protected Navigation nav = NavigationSingleton.getInstance();
 
     @FXML
     public void initialize() {
@@ -40,7 +42,14 @@ public class TransactionTableController {
         tableTransactions.setItems(listaTransacoes);
 
         tableTransactions.getSelectionModel().selectedItemProperty().addListener((obs, antigo, novo)-> {
-            transacaoSelect = novo;
+            transacaoSelecionada = novo;
         });
+    }
+
+    @FXML
+    public void atualizarTransacao()
+    {
+        nav.setTransacaoSelecionada(transacaoSelecionada);
+        nav.telaForm();
     }
 }

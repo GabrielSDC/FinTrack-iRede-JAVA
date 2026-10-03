@@ -5,6 +5,7 @@ import javafx.beans.property.*;
 import java.time.LocalDate;
 
 public class Transacao {
+    protected int id = 0;
     protected StringProperty descricao = new SimpleStringProperty();
     protected DoubleProperty valor = new SimpleDoubleProperty();
     protected StringProperty tipo = new SimpleStringProperty();
@@ -19,11 +20,18 @@ public class Transacao {
         this.data.set(LocalDate.now());
     }
 
-    public Transacao(String descricao, double valor, String tipo, LocalDate data) {
+    public Transacao(String descricao, double valor, String tipo, LocalDate data, int id) {
         this.descricao.set(descricao);
         this.valor.set(valor);
         this.tipo.set(tipo);
-        this.data.set(data);;
+        this.data.set(data);
+        this.id = id;
+    }
+
+    public int getId() { return id; }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public StringProperty descricaoProperty() { return descricao; }
@@ -66,6 +74,6 @@ public class Transacao {
 
     @Override
     public String toString() {
-        return String.format("%cR$ %-10.2f | %s", tipo.get().equals("receita") ? '+' : '-', valor.get(), descricao.get());
+        return String.format("%cR$ %-10.2f | %s, %d", tipo.get().equals("receita") ? '+' : '-', valor.get(), descricao.get(), id);
     }
 }

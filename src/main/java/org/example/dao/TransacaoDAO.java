@@ -13,7 +13,6 @@ public class TransacaoDAO {
         ArrayList<Transacao> lista = new ArrayList<>();
 
         try (Connection connect = Conexao.connect()) {
-
             PreparedStatement stmt = connect.prepareStatement(
                     "SELECT * FROM transacoes"
             );
@@ -21,6 +20,7 @@ public class TransacaoDAO {
             ResultSet result = stmt.executeQuery();
 
             while (result.next()) {
+                int id = result.getInt(1);
                 String descricao = result.getString(2);
                 double valor = result.getDouble(3);
                 String tipo = result.getString(4);
@@ -28,14 +28,15 @@ public class TransacaoDAO {
                 Transacao t;
 
                 if (tipo.equals("normal")) {
-                    t = new Transacao(descricao, valor, tipo, data);
+                    t = new Transacao(descricao, valor, tipo, data, id);
                 }
                 else {
-                    t = new TransacaoMensal(descricao, valor, tipo, data, data.getMonthValue());
+                    t = new TransacaoMensal(descricao, valor, tipo, data, data.getMonthValue(), id);
                 }
 
                 lista.add(t);
             }
+            return lista;
         }
         catch (SQLException e) {
             System.out.println(e.getMessage());
@@ -54,6 +55,25 @@ public class TransacaoDAO {
             stmt.setDouble(2, transacao.getValor());
             stmt.setString(3, transacao.getTipo());
             stmt.setDate(4, Date.valueOf(transacao.getData()));
+
+            stmt.executeUpdate();
+        }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public static void atualizarTransacao(Transacao transacao) {
+        try (Connection connect = Conexao.connect()) {
+            PreparedStatement stmt = connect.prepareStatement(
+                    "UPDATE transacoes SET descricao = ?, valor = ?, tipo = ?, data = ? WHERE id = ?"
+            );
+
+            stmt.setString(1, transacao.getDescricao());
+            stmt.setDouble(2, transacao.getValor());
+            stmt.setString(3, transacao.getTipo());
+            stmt.setDate(4, Date.valueOf(transacao.getData()));
+            stmt.setInt(5, transacao.getId());
 
             stmt.executeUpdate();
         }

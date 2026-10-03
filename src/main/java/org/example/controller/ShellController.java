@@ -1,46 +1,35 @@
 package org.example.controller;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
-import org.example.app.Main;
-
-import java.net.URL;
+import org.example.utils.Navigation;
+import org.example.utils.NavigationSingleton;
 
 public class ShellController {
     @FXML
     public StackPane content;
 
+    protected Navigation nav = NavigationSingleton.getInstance();
+
     @FXML
     public void initialize() {
-        setContent("transaction-table-view");
-    }
-
-    private void setContent(String page) {
-        try {
-            URL url = Main.class.getResource(page + ".fxml");
-            Parent tela = FXMLLoader.load(url);
-            content.getChildren().setAll(tela);
-        }
-        catch(Exception e) {
-            System.out.println(e.getMessage());
-        }
+        nav.setContent(content);
+        telaListagem();
     }
 
     @FXML
-    public void telaListagem(ActionEvent actionEvent) {
-        setContent("transaction-table-view");
+    public void telaListagem() {
+        nav.telaListagem();
     }
 
     @FXML
-    public void telaAdicionar(ActionEvent actionEvent) {
-        setContent("new-transaction-view");
+    public void telaAdicionar() {
+        nav.setTransacaoSelecionada(null);
+        nav.telaForm();
     }
 
     @FXML
-    public void telaSaldo(ActionEvent actionEvent) {
-        setContent("saldo-view");
+    public void telaSaldo() {
+        nav.telaSaldo();
     }
 }
