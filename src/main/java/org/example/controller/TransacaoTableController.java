@@ -32,8 +32,6 @@ public class TransacaoTableController {
     @FXML
     public Button buttonRemover;
 
-    private final ObservableList<Transacao> listaTransacoes = FXCollections.observableArrayList();
-
     protected Navigation nav = NavigationSingleton.getInstance();
 
     @FXML
@@ -85,8 +83,8 @@ public class TransacaoTableController {
             }
         });
 
-        listaTransacoes.setAll(TransacaoDAO.listarTransacoes());
-        tableTransactions.setItems(listaTransacoes);
+        nav.getListaTransacoes().setAll(TransacaoDAO.listarTransacoes());
+        tableTransactions.setItems(nav.getListaTransacoes());
 
         buttonEditar.setDisable(true);
         buttonRemover.setDisable(true);
@@ -122,7 +120,7 @@ public class TransacaoTableController {
             .filter(response -> response.getButtonData() == ButtonBar.ButtonData.OK_DONE)
             .ifPresent(response -> {
                 TransacaoDAO.removerTransacao(nav.getTransacaoSelecionada());
-                listaTransacoes.remove(nav.getTransacaoSelecionada());
+                nav.getListaTransacoes().remove(nav.getTransacaoSelecionada());
             });
     }
 }

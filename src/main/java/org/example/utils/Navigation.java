@@ -1,5 +1,7 @@
 package org.example.utils;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
@@ -11,6 +13,7 @@ import java.net.URL;
 public class Navigation {
     private StackPane content;
     private Transacao transacaoSelecionada = null;
+    private final ObservableList<Transacao> listaTransacoes = FXCollections.observableArrayList();
 
     public Navigation() {}
 
@@ -24,6 +27,10 @@ public class Navigation {
 
     public Transacao getTransacaoSelecionada() {
         return transacaoSelecionada;
+    }
+
+    public ObservableList<Transacao> getListaTransacoes() {
+        return listaTransacoes;
     }
 
     private void loadPage(String page)
