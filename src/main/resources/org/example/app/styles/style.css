@@ -1,0 +1,12 @@
+.row-negative {
+    -fx-background-color: #ffebee;
+}
+.row-positive {
+    -fx-background-color: #e8f5e9;
+}
+.row-negative:selected {
+    -fx-background-color: derive(#ffebee, -20%);
+}
+.row-positive:selected {
+    -fx-background-color: derive(#e8f5e9, -20%);
+}

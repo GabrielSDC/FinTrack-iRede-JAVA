@@ -11,6 +11,7 @@ import org.example.utils.Navigation;
 import org.example.utils.NavigationSingleton;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class TransacaoTableController {
     @FXML
@@ -38,8 +39,51 @@ public class TransacaoTableController {
     @FXML
     public void initialize() {
         date.setCellValueFactory(new PropertyValueFactory<>("data"));
+        date.setCellFactory(column -> new TableCell<>() {
+            private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+            @Override
+            protected void updateItem(LocalDate item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setText(null);
+                }
+                else {
+                    setText(formatter.format(item));
+                }
+            }
+        });
+
         value.setCellValueFactory(new PropertyValueFactory<>("valor"));
+        value.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(Double item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setText(null);
+                }
+                else {
+                    setText(String.format("R$ %.2f", item));
+                }
+            }
+        });
+
         description.setCellValueFactory(new PropertyValueFactory<>("descricao"));
+
+        tableTransactions.setRowFactory(tv -> new TableRow<>() {
+            @Override
+            protected void updateItem(Transacao item, boolean empty) {
+                super.updateItem(item, empty);
+
+                getStyleClass().removeAll("row-negative", "row-positive");
+
+                if (!empty && item != null) {
+                    getStyleClass().add(item.getTipo().equals("Despesa") ? "row-negative" : "row-positive");
+                }
+            }
+        });
 
         listaTransacoes.setAll(TransacaoDAO.listarTransacoes());
         tableTransactions.setItems(listaTransacoes);

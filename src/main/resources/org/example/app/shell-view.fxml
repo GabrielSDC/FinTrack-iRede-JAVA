@@ -3,7 +3,10 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.ShellController">
+<BorderPane prefHeight="400.0" prefWidth="600.0"
+            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@styles/style.css"
+            fx:controller="org.example.controller.ShellController">
     <top>
         <ToolBar prefHeight="40.0" prefWidth="200.0">
             <Button mnemonicParsing="false" text="Transações" onAction="#telaListagem"/>

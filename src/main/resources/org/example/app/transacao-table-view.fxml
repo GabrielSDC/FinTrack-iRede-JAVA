@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
 <BorderPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.TransacaoTableController">
 
@@ -10,8 +12,11 @@
             <columns>
                 <TableColumn fx:id="date" prefWidth="100" text="Data" />
                 <TableColumn fx:id="value" prefWidth="100" text="Valor" />
-                <TableColumn fx:id="description" prefWidth="400.0" text="Descrição" />
+                <TableColumn fx:id="description" prefWidth="360.0" text="Descrição" />
             </columns>
+         <BorderPane.margin>
+            <Insets left="20.0" right="20.0" />
+         </BorderPane.margin>
         </TableView>
     </center>
    <bottom>
@@ -22,5 +27,14 @@
         </buttons>
       </ButtonBar>
    </bottom>
+   <top>
+      <Label alignment="TOP_LEFT" prefHeight="30.0" prefWidth="634.0" text="Histórico de Transações" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="20.0" />
+         </font>
+         <padding>
+            <Insets bottom="20.0" left="40.0" right="40.0" top="20.0" />
+         </padding></Label>
+   </top>
 
 </BorderPane>

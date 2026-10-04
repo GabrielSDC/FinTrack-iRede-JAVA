@@ -40,7 +40,6 @@ public class TransacaoFormController {
     public void initialize()
     {
         transacaoSelecionada = nav.getTransacaoSelecionada();
-        System.out.println(transacaoSelecionada);
 
         String[] opcoes = {"Despesa", "Receita"};
         selectTipo.getItems().setAll(opcoes);
@@ -50,7 +49,6 @@ public class TransacaoFormController {
             campoDescricao.setText(null);
             dataPicker.setValue(LocalDate.now());
             campoValor.setText(null);
-            selectTipo.setSelectionModel(null);
             checkRecorrente.setSelected(false);
         }
         else
