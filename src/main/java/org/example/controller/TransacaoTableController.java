@@ -3,8 +3,7 @@ package org.example.controller;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.example.dao.TransacaoDAO;
 import org.example.model.Transacao;
@@ -26,9 +25,13 @@ public class TransacaoTableController {
     @FXML
     public TableColumn<Transacao, String> description;
 
-    private final ObservableList<Transacao> listaTransacoes = FXCollections.observableArrayList();
+    @FXML
+    public Button buttonEditar;
 
-    private Transacao transacaoSelecionada = null;
+    @FXML
+    public Button buttonRemover;
+
+    private final ObservableList<Transacao> listaTransacoes = FXCollections.observableArrayList();
 
     protected Navigation nav = NavigationSingleton.getInstance();
 
@@ -41,15 +44,41 @@ public class TransacaoTableController {
         listaTransacoes.setAll(TransacaoDAO.listarTransacoes());
         tableTransactions.setItems(listaTransacoes);
 
+        buttonEditar.setDisable(true);
+        buttonRemover.setDisable(true);
+
         tableTransactions.getSelectionModel().selectedItemProperty().addListener((obs, antigo, novo)-> {
-            transacaoSelecionada = novo;
+            nav.setTransacaoSelecionada(novo);
+            buttonEditar.setDisable(novo == null);
+            buttonRemover.setDisable(novo == null);
         });
     }
 
     @FXML
     public void atualizarTransacao()
     {
-        nav.setTransacaoSelecionada(transacaoSelecionada);
         nav.telaForm();
+    }
+
+    @FXML
+    public void removerTransacao()
+    {
+        Dialog<ButtonType> confirmation = new Dialog<>();
+        confirmation.setTitle("Remover transação?");
+        confirmation.setContentText("Essa ação não pode ser desfeita!");
+
+        ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        ButtonType confirmar = new ButtonType("Remover", ButtonBar.ButtonData.OK_DONE);
+
+        confirmation.getDialogPane().getButtonTypes().add(cancelar);
+        confirmation.getDialogPane().getButtonTypes().add(confirmar);
+
+        confirmation
+            .showAndWait()
+            .filter(response -> response.getButtonData() == ButtonBar.ButtonData.OK_DONE)
+            .ifPresent(response -> {
+                TransacaoDAO.removerTransacao(nav.getTransacaoSelecionada());
+                listaTransacoes.remove(nav.getTransacaoSelecionada());
+            });
     }
 }

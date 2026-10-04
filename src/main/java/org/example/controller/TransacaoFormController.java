@@ -61,7 +61,7 @@ public class TransacaoFormController {
             selectTipo.getSelectionModel().select(transacaoSelecionada.getTipo());
             checkRecorrente.setSelected(transacaoSelecionada instanceof TransacaoMensal);
 
-            labelTitulo.setText("Atualizar Transacao");
+            labelTitulo.setText("Editar Transacao");
             buttonAdicionar.setText("Salvar");
             buttonAdicionar.setOnAction(e -> { salvarTransacao(); });
         }

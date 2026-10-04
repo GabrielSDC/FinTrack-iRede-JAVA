@@ -18,7 +18,7 @@
       <ButtonBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
         <buttons>
             <Button fx:id="buttonEditar" mnemonicParsing="false" onAction="#atualizarTransacao" text="Editar" />
-          <Button fx:id="buttonRemover" mnemonicParsing="false" text="Remover" />
+          <Button fx:id="buttonRemover" mnemonicParsing="false" onAction="#removerTransacao" text="Remover" />
         </buttons>
       </ButtonBar>
    </bottom>

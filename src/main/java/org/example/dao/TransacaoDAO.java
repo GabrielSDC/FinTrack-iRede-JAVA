@@ -9,7 +9,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class TransacaoDAO {
-    public static ArrayList<Transacao> listarTransacoes() {
+    public static ArrayList<Transacao> listarTransacoes()
+    {
         ArrayList<Transacao> lista = new ArrayList<>();
 
         try (Connection connect = Conexao.connect()) {
@@ -45,7 +46,8 @@ public class TransacaoDAO {
         return lista;
     }
 
-    public static void adicionarTransacao(Transacao transacao) {
+    public static void adicionarTransacao(Transacao transacao)
+    {
         try (Connection connect = Conexao.connect()) {
             PreparedStatement stmt = connect.prepareStatement(
                     "INSERT INTO transacoes(descricao, valor, tipo, data) VALUES (?, ?, ?, ?)"
@@ -63,7 +65,8 @@ public class TransacaoDAO {
         }
     }
 
-    public static void atualizarTransacao(Transacao transacao) {
+    public static void atualizarTransacao(Transacao transacao)
+    {
         try (Connection connect = Conexao.connect()) {
             PreparedStatement stmt = connect.prepareStatement(
                     "UPDATE transacoes SET descricao = ?, valor = ?, tipo = ?, data = ? WHERE id = ?"
@@ -74,6 +77,22 @@ public class TransacaoDAO {
             stmt.setString(3, transacao.getTipo());
             stmt.setDate(4, Date.valueOf(transacao.getData()));
             stmt.setInt(5, transacao.getId());
+
+            stmt.executeUpdate();
+        }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public static void removerTransacao(Transacao transacao)
+    {
+        try (Connection connect = Conexao.connect()) {
+            PreparedStatement stmt = connect.prepareStatement(
+                    "DELETE FROM transacoes WHERE id = ?"
+            );
+
+            stmt.setInt(1, transacao.getId());
 
             stmt.executeUpdate();
         }
