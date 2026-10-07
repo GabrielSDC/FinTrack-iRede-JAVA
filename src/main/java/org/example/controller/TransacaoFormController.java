@@ -3,6 +3,8 @@ package org.example.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.example.dao.TransacaoDAO;
+import org.example.exception.EntradaInvalidaException;
+import org.example.exception.ErroNoBancoException;
 import org.example.model.Transacao;
 import org.example.model.TransacaoMensal;
 import org.example.utils.Navigation;
@@ -46,9 +48,9 @@ public class TransacaoFormController {
 
         if (transacaoSelecionada == null)
         {
-            campoDescricao.setText(null);
+            campoDescricao.setText("");
             dataPicker.setValue(LocalDate.now());
-            campoValor.setText(null);
+            campoValor.setText("");
             checkRecorrente.setSelected(false);
         }
         else
@@ -68,47 +70,92 @@ public class TransacaoFormController {
     @FXML
     public void adicionarTransacao()
     {
-        TransacaoDAO.adicionarTransacao(
-            checkRecorrente.isSelected() ?
-                new TransacaoMensal(
-                    campoDescricao.getText().trim(),
-                    Double.parseDouble(campoValor.getText().trim()),
-                    selectTipo.getValue(),
-                    dataPicker.getValue().getMonthValue()
-                )
-            :
-                new Transacao(
-                    campoDescricao.getText().trim(),
-                    Double.parseDouble(campoValor.getText().trim()),
-                    selectTipo.getValue()
-                )
-        );
+        try {
+            assertInvalidFields();
 
-        nav.telaListagem();
+            TransacaoDAO.adicionarTransacao(
+                    checkRecorrente.isSelected() ?
+                            new TransacaoMensal(
+                                    campoDescricao.getText().trim(),
+                                    Double.parseDouble(campoValor.getText().trim()),
+                                    selectTipo.getValue(),
+                                    dataPicker.getValue().getMonthValue()
+                            )
+                    :
+                            new Transacao(
+                                    campoDescricao.getText().trim(),
+                                    Double.parseDouble(campoValor.getText().trim()),
+                                    selectTipo.getValue()
+                            )
+            );
+
+            nav.telaListagem();
+            nav.notification("Sucesso", "Transação adicionada!");
+        }
+        catch (EntradaInvalidaException e) {
+            nav.notification("Atenção", e.getMessage());
+        }
+        catch (ErroNoBancoException e) {
+            nav.notification("Erro", e.getMessage());
+        }
     }
 
     @FXML
-    public void salvarTransacao() {
-        TransacaoDAO.atualizarTransacao(
-            checkRecorrente.isSelected() ?
-                new TransacaoMensal(
-                    campoDescricao.getText().trim(),
-                    Double.parseDouble(campoValor.getText().trim()),
-                    selectTipo.getValue(),
-                    dataPicker.getValue(),
-                    dataPicker.getValue().getMonthValue(),
-                    transacaoSelecionada.getId()
-                )
-            :
-                new Transacao(
-                    campoDescricao.getText().trim(),
-                    Double.parseDouble(campoValor.getText().trim()),
-                    selectTipo.getValue(),
-                    dataPicker.getValue(),
-                    transacaoSelecionada.getId()
-                )
-        );
+    public void salvarTransacao()
+    {
+        try {
+            assertInvalidFields();
 
+            TransacaoDAO.atualizarTransacao(
+                checkRecorrente.isSelected() ?
+                    new TransacaoMensal(
+                        campoDescricao.getText().trim(),
+                        Double.parseDouble(campoValor.getText().trim()),
+                        selectTipo.getValue(),
+                        dataPicker.getValue(),
+                        dataPicker.getValue().getMonthValue(),
+                        transacaoSelecionada.getId()
+                    )
+                :
+                    new Transacao(
+                        campoDescricao.getText().trim(),
+                        Double.parseDouble(campoValor.getText().trim()),
+                        selectTipo.getValue(),
+                        dataPicker.getValue(),
+                        transacaoSelecionada.getId()
+                    )
+            );
+
+            nav.telaListagem();
+            nav.notification("Sucesso", "Transação salva!");
+        }
+        catch (EntradaInvalidaException e) {
+            nav.notification("Atenção", e.getMessage());
+        }
+        catch (ErroNoBancoException e) {
+            nav.notification("Erro", e.getMessage());
+        }
+    }
+
+    @FXML
+    public void cancelar()
+    {
         nav.telaListagem();
+    }
+
+    public void assertInvalidFields()
+    {
+        if (campoDescricao.getText().trim().isEmpty()) {
+            throw new EntradaInvalidaException("Descrição Inválida");
+        }
+        if (dataPicker.getValue().isAfter(LocalDate.now())) {
+            throw new EntradaInvalidaException("Data Inválida, não pode ser no futuro");
+        }
+        if (!campoValor.getText().trim().matches("[0-9]*\\.?[0-9]{1,2}")) {
+            throw new EntradaInvalidaException("Valor Inválido");
+        }
+        if (selectTipo.getSelectionModel().isEmpty()) {
+            throw new EntradaInvalidaException("Selecione um tipo de transação");
+        }
     }
 }

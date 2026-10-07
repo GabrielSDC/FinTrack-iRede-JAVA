@@ -99,13 +99,22 @@
       </VBox>
    </center>
    <bottom>
-      <Button fx:id="buttonAdicionar" mnemonicParsing="false" onAction="#adicionarTransacao" text="Adicionar" BorderPane.alignment="CENTER">
-         <font>
-            <Font size="15.0" />
-         </font>
+      <HBox alignment="CENTER" spacing="40.0" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets bottom="80.0" />
          </BorderPane.margin>
-      </Button>
+         <children>
+            <Button contentDisplay="CENTER" mnemonicParsing="false" onAction="#cancelar" prefWidth="83.0" text="Cancelar">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Button>
+            <Button fx:id="buttonAdicionar" mnemonicParsing="false" onAction="#adicionarTransacao" text="Adicionar">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
    </bottom>
 </BorderPane>

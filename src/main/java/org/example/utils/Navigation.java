@@ -3,8 +3,10 @@ package org.example.utils;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
+import org.controlsfx.control.Notifications;
 import org.example.app.Main;
 import org.example.model.Transacao;
 
@@ -60,5 +62,14 @@ public class Navigation {
     public void telaSaldo()
     {
         loadPage("saldo-view");
+    }
+
+    public void notification(String title, String message)
+    {
+        Notifications.create()
+                .title(title)
+                .text(message)
+                .position(Pos.TOP_RIGHT)
+                .showInformation();
     }
 }

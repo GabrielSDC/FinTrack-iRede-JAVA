@@ -6,12 +6,14 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.example.dao.TransacaoDAO;
+import org.example.exception.ErroNoBancoException;
 import org.example.model.Transacao;
 import org.example.utils.Navigation;
 import org.example.utils.NavigationSingleton;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
 public class TransacaoTableController {
     @FXML
@@ -83,7 +85,13 @@ public class TransacaoTableController {
             }
         });
 
-        nav.getListaTransacoes().setAll(TransacaoDAO.listarTransacoes());
+        try {
+            nav.getListaTransacoes().setAll(TransacaoDAO.listarTransacoes());
+        }
+        catch (ErroNoBancoException e) {
+            nav.notification("Erro", e.getMessage());
+        }
+
         tableTransactions.setItems(nav.getListaTransacoes());
 
         buttonEditar.setDisable(true);
@@ -118,9 +126,15 @@ public class TransacaoTableController {
         confirmation
             .showAndWait()
             .filter(response -> response.getButtonData() == ButtonBar.ButtonData.OK_DONE)
-            .ifPresent(response -> {
-                TransacaoDAO.removerTransacao(nav.getTransacaoSelecionada());
-                nav.getListaTransacoes().remove(nav.getTransacaoSelecionada());
-            });
+            .ifPresentOrElse(response -> {
+                try {
+                    TransacaoDAO.removerTransacao(nav.getTransacaoSelecionada());
+                    nav.getListaTransacoes().remove(nav.getTransacaoSelecionada());
+                    nav.notification("Sucesso", "Transação removida!");
+                }
+                catch (ErroNoBancoException e) {
+                    nav.notification("Erro", e.getMessage());
+                }
+            }, () -> nav.notification("Algo deu errado", "Erro ao remover Trasação"));
     }
 }

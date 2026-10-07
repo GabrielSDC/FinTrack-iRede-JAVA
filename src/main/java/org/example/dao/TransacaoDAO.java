@@ -1,6 +1,7 @@
 package org.example.dao;
 
 import org.example.app.Conexao;
+import org.example.exception.ErroNoBancoException;
 import org.example.model.Transacao;
 import org.example.model.TransacaoMensal;
 
@@ -8,8 +9,8 @@ import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class TransacaoDAO {
-    public static ArrayList<Transacao> listarTransacoes()
+public class TransacaoDAO  {
+    public static ArrayList<Transacao> listarTransacoes() throws ErroNoBancoException
     {
         ArrayList<Transacao> lista = new ArrayList<>();
 
@@ -37,16 +38,15 @@ public class TransacaoDAO {
 
                 lista.add(t);
             }
+
             return lista;
         }
         catch (SQLException e) {
-            System.out.println(e.getMessage());
+            throw new ErroNoBancoException("Erro ao listar transaçoes");
         }
-
-        return lista;
     }
 
-    public static void adicionarTransacao(Transacao transacao)
+    public static void adicionarTransacao(Transacao transacao) throws ErroNoBancoException
     {
         try (Connection connect = Conexao.connect()) {
             PreparedStatement stmt = connect.prepareStatement(
@@ -61,11 +61,11 @@ public class TransacaoDAO {
             stmt.executeUpdate();
         }
         catch (SQLException e) {
-            System.out.println(e.getMessage());
+            throw new ErroNoBancoException("Erro ao adicionar transação");
         }
     }
 
-    public static void atualizarTransacao(Transacao transacao)
+    public static void atualizarTransacao(Transacao transacao) throws ErroNoBancoException
     {
         try (Connection connect = Conexao.connect()) {
             PreparedStatement stmt = connect.prepareStatement(
@@ -81,11 +81,11 @@ public class TransacaoDAO {
             stmt.executeUpdate();
         }
         catch (SQLException e) {
-            System.out.println(e.getMessage());
+            throw new ErroNoBancoException("Erro ao atualizar transação");
         }
     }
 
-    public static void removerTransacao(Transacao transacao)
+    public static void removerTransacao(Transacao transacao) throws ErroNoBancoException
     {
         try (Connection connect = Conexao.connect()) {
             PreparedStatement stmt = connect.prepareStatement(
@@ -97,7 +97,7 @@ public class TransacaoDAO {
             stmt.executeUpdate();
         }
         catch (SQLException e) {
-            System.out.println(e.getMessage());
+            throw new ErroNoBancoException("Erro ao remover transação");
         }
     }
 }
