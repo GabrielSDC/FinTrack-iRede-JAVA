@@ -23,23 +23,23 @@ public class SaldoController {
     {
         Double total = nav.getListaTransacoes()
                 .stream()
-                .map(t -> t.getValor() * (t.getTipo().equals("Despesa") ? -1 : 1))
+                .map(Transacao::getValor)
                 .reduce(0.0, Double::sum);
 
         Double despesas = nav.getListaTransacoes()
                 .stream()
-                .filter(transacao -> transacao.getTipo().equals("Despesa"))
                 .map(Transacao::getValor)
+                .filter(valor -> valor < 0)
                 .reduce(0.0, Double::sum);
 
         Double receitas = nav.getListaTransacoes()
                 .stream()
-                .filter(transacao -> transacao.getTipo().equals("Receita"))
                 .map(Transacao::getValor)
+                .filter(valor -> valor > 0)
                 .reduce(0.0, Double::sum);
 
-        labelTotal.setText(String.format("R$ %.2f", total));
-        labelDespesas.setText(String.format("R$ %.2f", despesas));
+        labelTotal.setText(String.format("%sR$ %.2f", total < 0 ? "-" : "", Math.abs(total)));
+        labelDespesas.setText(String.format("R$ %.2f", despesas * -1));
         labelReceitas.setText(String.format("R$ %.2f", receitas));
     }
 }

@@ -13,19 +13,19 @@ public class Transacao {
 
     public Transacao() {}
 
-    public Transacao(String descricao, double valor, String tipo) {
-        this.descricao.set(descricao);
-        this.valor.set(valor);
-        this.tipo.set(tipo);
-        this.data.set(LocalDate.now());
-    }
-
-    public Transacao(String descricao, double valor, String tipo, LocalDate data, int id) {
+    public Transacao(String descricao, double valor, String tipo, LocalDate data) {
         this.descricao.set(descricao);
         this.valor.set(valor);
         this.tipo.set(tipo);
         this.data.set(data);
+    }
+
+    public Transacao(int id, String descricao, double valor, String tipo, LocalDate data) {
         this.id = id;
+        this.descricao.set(descricao);
+        this.valor.set(valor);
+        this.tipo.set(tipo);
+        this.data.set(data);
     }
 
     public int getId() { return id; }

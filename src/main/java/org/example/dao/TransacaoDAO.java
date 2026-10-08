@@ -1,6 +1,6 @@
 package org.example.dao;
 
-import org.example.app.Conexao;
+import org.example.utils.Conexao;
 import org.example.exception.ErroNoBancoException;
 import org.example.model.Transacao;
 import org.example.model.TransacaoMensal;
@@ -30,10 +30,10 @@ public class TransacaoDAO  {
                 Transacao t;
 
                 if (tipo.equals("normal")) {
-                    t = new Transacao(descricao, valor, tipo, data, id);
+                    t = new Transacao(id, descricao, valor, tipo, data);
                 }
                 else {
-                    t = new TransacaoMensal(descricao, valor, tipo, data, data.getMonthValue(), id);
+                    t = new TransacaoMensal(id, descricao, valor, tipo, data, data.getMonthValue());
                 }
 
                 lista.add(t);

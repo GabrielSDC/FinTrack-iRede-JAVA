@@ -57,8 +57,8 @@ public class TransacaoFormController {
         {
             campoDescricao.setText(transacaoSelecionada.getDescricao());
             dataPicker.setValue(transacaoSelecionada.getData());
-            campoValor.setText(String.valueOf(transacaoSelecionada.getValor()));
-            selectTipo.getSelectionModel().select(transacaoSelecionada.getTipo());
+            campoValor.setText(String.valueOf(Math.abs(transacaoSelecionada.getValor())));
+            selectTipo.getSelectionModel().select(transacaoSelecionada.getValor() < 0 ? "Despesa" : "Receita");
             checkRecorrente.setSelected(transacaoSelecionada instanceof TransacaoMensal);
 
             labelTitulo.setText("Editar Transacao");
@@ -73,20 +73,25 @@ public class TransacaoFormController {
         try {
             assertInvalidFields();
 
+            double valor = Double.parseDouble(campoValor.getText().trim()) *
+                    (selectTipo.getValue().equals("Despesa") ? -1 : 1);
+
             TransacaoDAO.adicionarTransacao(
-                    checkRecorrente.isSelected() ?
-                            new TransacaoMensal(
-                                    campoDescricao.getText().trim(),
-                                    Double.parseDouble(campoValor.getText().trim()),
-                                    selectTipo.getValue(),
-                                    dataPicker.getValue().getMonthValue()
-                            )
-                    :
-                            new Transacao(
-                                    campoDescricao.getText().trim(),
-                                    Double.parseDouble(campoValor.getText().trim()),
-                                    selectTipo.getValue()
-                            )
+                checkRecorrente.isSelected() ?
+                    new TransacaoMensal(
+                        campoDescricao.getText().trim(),
+                        valor,
+                        "recorrente",
+                        dataPicker.getValue(),
+                        dataPicker.getValue().getMonthValue()
+                    )
+                :
+                    new Transacao(
+                        campoDescricao.getText().trim(),
+                        valor,
+                        "normal",
+                        dataPicker.getValue()
+                    )
             );
 
             nav.telaListagem();
@@ -106,23 +111,26 @@ public class TransacaoFormController {
         try {
             assertInvalidFields();
 
+            double valor = Double.parseDouble(campoValor.getText().trim()) *
+                    (selectTipo.getValue().equals("Despesa") ? -1 : 1);
+
             TransacaoDAO.atualizarTransacao(
                 checkRecorrente.isSelected() ?
                     new TransacaoMensal(
+                        transacaoSelecionada.getId(),
                         campoDescricao.getText().trim(),
-                        Double.parseDouble(campoValor.getText().trim()),
-                        selectTipo.getValue(),
+                        valor,
+                        "recorrente",
                         dataPicker.getValue(),
-                        dataPicker.getValue().getMonthValue(),
-                        transacaoSelecionada.getId()
+                        dataPicker.getValue().getMonthValue()
                     )
                 :
                     new Transacao(
+                        transacaoSelecionada.getId(),
                         campoDescricao.getText().trim(),
-                        Double.parseDouble(campoValor.getText().trim()),
-                        selectTipo.getValue(),
-                        dataPicker.getValue(),
-                        transacaoSelecionada.getId()
+                        valor,
+                        "normal",
+                        dataPicker.getValue()
                     )
             );
 

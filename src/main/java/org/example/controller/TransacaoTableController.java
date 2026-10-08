@@ -8,6 +8,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import org.example.dao.TransacaoDAO;
 import org.example.exception.ErroNoBancoException;
 import org.example.model.Transacao;
+import org.example.model.TransacaoMensal;
 import org.example.utils.Navigation;
 import org.example.utils.NavigationSingleton;
 
@@ -65,12 +66,31 @@ public class TransacaoTableController {
                     setText(null);
                 }
                 else {
-                    setText(String.format("R$ %.2f", item));
+                    setText(String.format("%cR$ %.2f", item < 0 ? '-' : '+', Math.abs(item)));
                 }
             }
         });
 
         description.setCellValueFactory(new PropertyValueFactory<>("descricao"));
+        description.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setText(null);
+                }
+
+                Transacao transacao = getTableRow() != null ? getTableRow().getItem() : null;
+
+                if (transacao instanceof TransacaoMensal) {
+                    setText(String.format("%s - %s", ((TransacaoMensal) transacao).getMesEscrito(), item));
+                } else {
+                    setText(item);
+                    setStyle("");
+                }
+            }
+        });
 
         tableTransactions.setRowFactory(tv -> new TableRow<>() {
             @Override
@@ -80,7 +100,7 @@ public class TransacaoTableController {
                 getStyleClass().removeAll("row-negative", "row-positive");
 
                 if (!empty && item != null) {
-                    getStyleClass().add(item.getTipo().equals("Despesa") ? "row-negative" : "row-positive");
+                    getStyleClass().add(item.getValor() < 0 ? "row-negative" : "row-positive");
                 }
             }
         });

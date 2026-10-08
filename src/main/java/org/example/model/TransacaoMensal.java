@@ -15,13 +15,13 @@ public class TransacaoMensal extends Transacao {
         super();
     }
 
-    public TransacaoMensal(String descricao, double valor, String tipo, int mes) {
-        super(descricao, valor, tipo);
+    public TransacaoMensal(String descricao, double valor, String tipo, LocalDate data, int mes) {
+        super(descricao, valor, tipo, data);
         this.mes = mes;
     }
 
-    public TransacaoMensal(String descricao, double valor, String tipo, LocalDate data, int mes, int id) {
-        super(descricao, valor, tipo, data, id);
+    public TransacaoMensal(int id, String descricao, double valor, String tipo, LocalDate data, int mes) {
+        super(id, descricao, valor, tipo, data);
         this.mes = mes;
     }
 
@@ -32,6 +32,10 @@ public class TransacaoMensal extends Transacao {
 
     public void setMes(int mes) {
         this.mes = mes;
+    }
+
+    public String getMesEscrito() {
+        return months[mes - 1];
     }
 
     @Override

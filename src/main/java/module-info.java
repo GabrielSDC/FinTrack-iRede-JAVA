@@ -15,5 +15,7 @@ module org.example.app {
     opens org.example.app to javafx.fxml, javafx.base;
     opens org.example.controller to javafx.fxml, javafx.base;
     opens org.example.model to javafx.fxml, javafx.base;
+    opens org.example.utils to javafx.base, javafx.fxml;
     exports org.example.app;
+    exports org.example.utils;
 }
