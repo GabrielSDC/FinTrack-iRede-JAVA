@@ -17,6 +17,8 @@ public class Main extends Application {
         URL url = Main.class.getResource("shell-view.fxml");
         FXMLLoader loader = new FXMLLoader(url);
         Scene scene = new Scene(loader.load(), 600, 400);
+
+        primaryStage.setTitle("FinTracker");
         primaryStage.setScene(scene);
         primaryStage.show();
     }

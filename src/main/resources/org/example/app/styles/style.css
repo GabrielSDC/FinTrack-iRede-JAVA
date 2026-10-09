@@ -10,3 +10,13 @@
 .row-positive:selected {
     -fx-background-color: derive(#e8f5e9, -20%);
 }
+
+.button-nav {
+    -fx-border-style: none;
+    -fx-padding: 10 20;
+    -fx-border-radius: 10px;
+}
+
+.button-nav:hover {
+    -fx-background-color: #e6e6e6;
+}

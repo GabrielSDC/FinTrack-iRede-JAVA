@@ -137,19 +137,20 @@ public class TransacaoTableController {
     public void removerTransacao()
     {
         Dialog<ButtonType> confirmation = new Dialog<>();
-        confirmation.setTitle("Remover transação?");
+        confirmation.setTitle("Atenção");
+        confirmation.setHeaderText("Deletar transação \"" + nav.getTransacaoSelecionada().getDescricao() + "\"?");
         confirmation.setContentText("Essa ação não pode ser desfeita!");
 
         ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         ButtonType confirmar = new ButtonType("Remover", ButtonBar.ButtonData.OK_DONE);
 
-        confirmation.getDialogPane().getButtonTypes().add(cancelar);
         confirmation.getDialogPane().getButtonTypes().add(confirmar);
+        confirmation.getDialogPane().getButtonTypes().add(cancelar);
 
         confirmation
             .showAndWait()
             .filter(response -> response.getButtonData() == ButtonBar.ButtonData.OK_DONE)
-            .ifPresentOrElse(response -> {
+            .ifPresent(response -> {
                 try {
                     service.removerTransacao(nav.getListaTransacoes(), nav.getTransacaoSelecionada());
                     nav.notification("Sucesso", "Transação removida!");
@@ -157,6 +158,6 @@ public class TransacaoTableController {
                 catch (ErroNoBancoException e) {
                     nav.notification("Erro", e.getMessage());
                 }
-            }, () -> nav.notification("Algo deu errado", "Erro ao remover Trasação"));
+            });
     }
 }

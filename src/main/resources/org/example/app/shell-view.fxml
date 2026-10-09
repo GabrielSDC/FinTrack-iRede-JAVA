@@ -3,15 +3,12 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="400.0" prefWidth="600.0"
-            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-            stylesheets="@styles/style.css"
-            fx:controller="org.example.controller.ShellController">
+<BorderPane prefHeight="400.0" prefWidth="600.0" stylesheets="@styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.ShellController">
     <top>
         <ToolBar prefHeight="40.0" prefWidth="200.0">
-            <Button mnemonicParsing="false" text="Transações" onAction="#telaListagem"/>
-            <Button mnemonicParsing="false" text="Nova Transação" onAction="#telaAdicionar"/>
-            <Button mnemonicParsing="false" text="Ver Saldo" onAction="#telaSaldo"/>
+            <Button fx:id="buttonNavTransacoes" mnemonicParsing="false" onAction="#telaListagem" text="Transações" />
+            <Button fx:id="buttonNavAdicionar" mnemonicParsing="false" onAction="#telaAdicionar" text="Nova Transação" />
+            <Button fx:id="buttonNavSaldo" mnemonicParsing="false" onAction="#telaSaldo" text="Ver Saldo" />
         </ToolBar>
     </top>
     <center>

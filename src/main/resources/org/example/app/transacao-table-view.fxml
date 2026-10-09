@@ -33,7 +33,7 @@
    <top>
       <Label alignment="TOP_LEFT" prefHeight="30.0" prefWidth="634.0" text="Histórico de Transações" BorderPane.alignment="CENTER">
          <font>
-            <Font size="20.0" />
+            <Font name="System Bold" size="20.0" />
          </font>
          <padding>
             <Insets bottom="20.0" left="40.0" right="40.0" top="20.0" />

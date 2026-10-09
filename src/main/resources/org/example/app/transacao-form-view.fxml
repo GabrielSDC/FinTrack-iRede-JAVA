@@ -9,7 +9,7 @@
    <top>
       <Label fx:id="labelTitulo" prefHeight="70.0" prefWidth="601.0" text="Nova Transação" BorderPane.alignment="CENTER">
          <font>
-            <Font size="20.0" />
+            <Font name="System Bold" size="20.0" />
          </font>
          <BorderPane.margin>
             <Insets />
