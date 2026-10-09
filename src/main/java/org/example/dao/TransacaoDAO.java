@@ -8,6 +8,7 @@ import org.example.model.TransacaoMensal;
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 public class TransacaoDAO  {
     public static ArrayList<Transacao> listarTransacoes() throws ErroNoBancoException
@@ -46,11 +47,12 @@ public class TransacaoDAO  {
         }
     }
 
-    public static void adicionarTransacao(Transacao transacao) throws ErroNoBancoException
+    public static int adicionarTransacao(Transacao transacao) throws ErroNoBancoException
     {
         try (Connection connect = Conexao.connect()) {
             PreparedStatement stmt = connect.prepareStatement(
-                    "INSERT INTO transacoes(descricao, valor, tipo, data) VALUES (?, ?, ?, ?)"
+                    "INSERT INTO transacoes(descricao, valor, tipo, data) VALUES (?, ?, ?, ?)",
+                    Statement.RETURN_GENERATED_KEYS
             );
 
             stmt.setString(1, transacao.getDescricao());
@@ -58,7 +60,7 @@ public class TransacaoDAO  {
             stmt.setString(3, transacao.getTipo());
             stmt.setDate(4, Date.valueOf(transacao.getData()));
 
-            stmt.executeUpdate();
+            return stmt.executeUpdate();
         }
         catch (SQLException e) {
             throw new ErroNoBancoException("Erro ao adicionar transação");
@@ -75,7 +77,7 @@ public class TransacaoDAO  {
             stmt.setString(1, transacao.getDescricao());
             stmt.setDouble(2, transacao.getValor());
             stmt.setString(3, transacao.getTipo());
-            stmt.setDate(4, Date.valueOf(transacao.getData()));
+            stmt.setDate(   4, Date.valueOf(transacao.getData()));
             stmt.setInt(5, transacao.getId());
 
             stmt.executeUpdate();
@@ -98,6 +100,51 @@ public class TransacaoDAO  {
         }
         catch (SQLException e) {
             throw new ErroNoBancoException("Erro ao remover transação");
+        }
+    }
+
+    public static Transacao getTransacaoById(int id) throws ErroNoBancoException
+    {
+        try (Connection connect = Conexao.connect()) {
+            PreparedStatement stmt = connect.prepareStatement(
+                    "SELECT * FROM transacoes WHERE id = ?"
+            );
+
+            stmt.setInt(1, id);
+
+            ResultSet res = stmt.executeQuery();
+
+            return res.getString(4).equals("normal") ?
+                    new Transacao(
+                            res.getInt(1),
+                            res.getString(2),
+                            res.getDouble(3),
+                            res.getString(4),
+                            res.getDate(5).toLocalDate()
+                    )
+                :
+                    new TransacaoMensal(
+                            res.getInt(1),
+                            res.getString(2),
+                            res.getDouble(3),
+                            res.getString(4),
+                            res.getDate(5).toLocalDate(),
+                            res.getDate(5).toLocalDate().getMonthValue()
+                    );
+        }
+        catch (SQLException e) {
+            throw new ErroNoBancoException("Erro ao obter transação");
+        }
+    }
+
+    public static void limparBase()
+    {
+        try (Connection connect = Conexao.connect()) {
+            connect.createStatement().execute("DELETE FROM transacoes");
+            connect.createStatement().execute("ALTER TABLE transacoes auto_increment = 1");
+        }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
         }
     }
 }

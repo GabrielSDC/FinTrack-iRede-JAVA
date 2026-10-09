@@ -9,6 +9,7 @@ import org.example.dao.TransacaoDAO;
 import org.example.exception.ErroNoBancoException;
 import org.example.model.Transacao;
 import org.example.model.TransacaoMensal;
+import org.example.service.TransacaoService;
 import org.example.utils.Navigation;
 import org.example.utils.NavigationSingleton;
 
@@ -36,6 +37,8 @@ public class TransacaoTableController {
     public Button buttonRemover;
 
     protected Navigation nav = NavigationSingleton.getInstance();
+
+    protected TransacaoService service = new TransacaoService();
 
     @FXML
     public void initialize() {
@@ -106,7 +109,7 @@ public class TransacaoTableController {
         });
 
         try {
-            nav.getListaTransacoes().setAll(TransacaoDAO.listarTransacoes());
+            nav.getListaTransacoes().setAll(service.listarTransacoes());
         }
         catch (ErroNoBancoException e) {
             nav.notification("Erro", e.getMessage());
@@ -148,8 +151,7 @@ public class TransacaoTableController {
             .filter(response -> response.getButtonData() == ButtonBar.ButtonData.OK_DONE)
             .ifPresentOrElse(response -> {
                 try {
-                    TransacaoDAO.removerTransacao(nav.getTransacaoSelecionada());
-                    nav.getListaTransacoes().remove(nav.getTransacaoSelecionada());
+                    service.removerTransacao(nav.getListaTransacoes(), nav.getTransacaoSelecionada());
                     nav.notification("Sucesso", "Transação removida!");
                 }
                 catch (ErroNoBancoException e) {

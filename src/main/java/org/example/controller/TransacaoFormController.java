@@ -7,6 +7,7 @@ import org.example.exception.EntradaInvalidaException;
 import org.example.exception.ErroNoBancoException;
 import org.example.model.Transacao;
 import org.example.model.TransacaoMensal;
+import org.example.service.TransacaoService;
 import org.example.utils.Navigation;
 import org.example.utils.NavigationSingleton;
 
@@ -35,6 +36,8 @@ public class TransacaoFormController {
     public Button buttonAdicionar;
 
     protected Navigation nav = NavigationSingleton.getInstance();
+
+    protected TransacaoService service = new TransacaoService();
 
     protected Transacao transacaoSelecionada;
 
@@ -71,27 +74,12 @@ public class TransacaoFormController {
     public void adicionarTransacao()
     {
         try {
-            assertInvalidFields();
-
-            double valor = Double.parseDouble(campoValor.getText().trim()) *
-                    (selectTipo.getValue().equals("Despesa") ? -1 : 1);
-
-            TransacaoDAO.adicionarTransacao(
-                checkRecorrente.isSelected() ?
-                    new TransacaoMensal(
-                        campoDescricao.getText().trim(),
-                        valor,
-                        "recorrente",
-                        dataPicker.getValue(),
-                        dataPicker.getValue().getMonthValue()
-                    )
-                :
-                    new Transacao(
-                        campoDescricao.getText().trim(),
-                        valor,
-                        "normal",
-                        dataPicker.getValue()
-                    )
+            service.adicionarTransacao(
+                    campoDescricao.getText(),
+                    campoValor.getText(),
+                    selectTipo.getValue(),
+                    dataPicker.getValue(),
+                    checkRecorrente.isSelected()
             );
 
             nav.telaListagem();
@@ -109,29 +97,13 @@ public class TransacaoFormController {
     public void salvarTransacao()
     {
         try {
-            assertInvalidFields();
-
-            double valor = Double.parseDouble(campoValor.getText().trim()) *
-                    (selectTipo.getValue().equals("Despesa") ? -1 : 1);
-
-            TransacaoDAO.atualizarTransacao(
-                checkRecorrente.isSelected() ?
-                    new TransacaoMensal(
-                        transacaoSelecionada.getId(),
-                        campoDescricao.getText().trim(),
-                        valor,
-                        "recorrente",
-                        dataPicker.getValue(),
-                        dataPicker.getValue().getMonthValue()
-                    )
-                :
-                    new Transacao(
-                        transacaoSelecionada.getId(),
-                        campoDescricao.getText().trim(),
-                        valor,
-                        "normal",
-                        dataPicker.getValue()
-                    )
+            service.atualizarTransacao(
+                    transacaoSelecionada.getId(),
+                    campoDescricao.getText(),
+                    campoValor.getText(),
+                    selectTipo.getValue(),
+                    dataPicker.getValue(),
+                    checkRecorrente.isSelected()
             );
 
             nav.telaListagem();
@@ -149,21 +121,5 @@ public class TransacaoFormController {
     public void cancelar()
     {
         nav.telaListagem();
-    }
-
-    public void assertInvalidFields()
-    {
-        if (campoDescricao.getText().trim().isEmpty()) {
-            throw new EntradaInvalidaException("Descrição Inválida");
-        }
-        if (dataPicker.getValue().isAfter(LocalDate.now())) {
-            throw new EntradaInvalidaException("Data Inválida, não pode ser no futuro");
-        }
-        if (!campoValor.getText().trim().matches("[0-9]*\\.?[0-9]{1,2}")) {
-            throw new EntradaInvalidaException("Valor Inválido");
-        }
-        if (selectTipo.getSelectionModel().isEmpty()) {
-            throw new EntradaInvalidaException("Selecione um tipo de transação");
-        }
     }
 }
