@@ -113,6 +113,7 @@ public class TransacaoDAO  {
             stmt.setInt(1, id);
 
             ResultSet res = stmt.executeQuery();
+            res.next();
 
             return res.getString(4).equals("normal") ?
                     new Transacao(

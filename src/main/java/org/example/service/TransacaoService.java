@@ -16,6 +16,7 @@ public class TransacaoService {
         ) throws ErroNoBancoException, EntradaInvalidaException
     {
         assertValidValues(descricao, valorS, tipo, data);
+        assertValidId(id);
 
         double valor = Double.parseDouble(valorS.trim()) *
                 (tipo.equals("Despesa") ? -1 : 1);
@@ -64,6 +65,9 @@ public class TransacaoService {
         if (tipo.isBlank()) {
             throw new EntradaInvalidaException("Selecione um tipo de transação");
         }
+        if (!tipo.equals("Despesa") && !tipo.equals("Receita")) {
+            throw new EntradaInvalidaException(tipo + ": Tipo Inválido");
+        }
     }
 
     public List<Transacao> listarTransacoes() throws ErroNoBancoException
@@ -75,5 +79,15 @@ public class TransacaoService {
     {
         TransacaoDAO.removerTransacao(transacao);
         lista.remove(transacao);
+    }
+
+    public void assertValidId(int id) throws ErroNoBancoException
+    {
+        Transacao t = TransacaoDAO.getTransacaoById(id);
+
+        if (t == null)
+        {
+            throw new ErroNoBancoException();
+        }
     }
 }
